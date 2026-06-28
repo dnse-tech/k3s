@@ -55,7 +55,7 @@ permissions:
 jobs:
   build:
     name: Build # DO NOT CHANGE THIS NAME, we rely on it for INSTALL_K3S_PR functionality
-    runs-on: self-hosted
+    runs-on: [self-hosted, X64, "os:ubuntu-24.04"]
     timeout-minutes: ${{ inputs.arch == 's390x' && 360 || 20 }}
     env:
       BIN_EXT: ${{ inputs.os == 'windows' && '.exe' || '' }}
